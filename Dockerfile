@@ -15,9 +15,10 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     --mount=type=cache,target=/go/pkg/mod \
     CGO_ENABLED=0 GOOS=linux go build -ldflags "-s -w -X main.version=$VERSION" -o http-auth ./cmd/http_auth.go
 
-FROM alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 
-RUN apk add --no-cache curl
+# zlib is upgraded explicitly because 3.24.4 still ships 1.3.2-r1 (CVE-2026-4738).
+RUN apk upgrade --no-cache zlib && apk add --no-cache curl
 
 ARG TS_HTTP_AUTH_BUILD_SHA="dev"
 ARG TS_HTTP_AUTH_BUILD_BRANCH="unknown"
