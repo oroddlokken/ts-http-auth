@@ -1,4 +1,4 @@
-FROM golang:1.27.3-alpine3.24@sha256:b8c9b82affbbb82a020bbcf998dad2ba9516944ac7e883524642a481a9505e9c AS builder
+FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS builder
 
 ARG VERSION=dev
 
@@ -17,8 +17,9 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
 
 FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 
-# zlib is upgraded explicitly because 3.24.4 still ships 1.3.2-r1 (CVE-2026-4738).
-RUN apk upgrade --no-cache zlib && apk add --no-cache curl
+# The pinned base image has packages with known vulnerabilities that Alpine has
+# already fixed in its package repository.
+RUN apk upgrade --no-cache && apk add --no-cache curl
 
 ARG TS_HTTP_AUTH_BUILD_SHA="dev"
 ARG TS_HTTP_AUTH_BUILD_BRANCH="unknown"
